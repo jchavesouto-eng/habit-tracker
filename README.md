@@ -28,3 +28,15 @@ registre suas atividades e acompanhe sua evolução.
 
 Projeto desenvolvido pela nossa equipe da faculdade Unichristus.
 
+
+
+\## Funcionalidades
+
+
+
+\- Cadastro de hábitos
+
+\- Acompanhamento da rotina
+
+\- Registro do progresso diário
+
