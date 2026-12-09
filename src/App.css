@@ -1,0 +1,162 @@
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+/* Cabeçalho e progresso */
+.cabecalho h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.progresso-texto {
+  margin: 0 0 0.75rem;
+  color: var(--texto-suave);
+}
+
+.barra {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--borda);
+  overflow: hidden;
+}
+
+.barra-preenchida {
+  height: 100%;
+  background: var(--destaque);
+  transition: width 0.25s ease;
+}
+
+/* Formulário */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.form input,
+.form select {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.form input:first-child {
+  grid-column: 1 / -1;
+}
+
+.form button {
+  padding: 0.65rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--destaque);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: var(--destaque-escuro);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Lista */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.habito {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.habito input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--destaque);
+}
+
+.habito-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.habito-info span {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.habito.feito .habito-info strong {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+
+.etiqueta {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.remover {
+  border: none;
+  background: transparent;
+  color: var(--perigo);
+  font: inherit;
+  cursor: pointer;
+}
+
+.remover:hover {
+  text-decoration: underline;
+}
+
+.vazio {
+  color: var(--texto-suave);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.novo-dia {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+  .habito {
+    flex-wrap: wrap;
+  }
+}
