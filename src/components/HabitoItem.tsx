@@ -1,29 +1,58 @@
 import type { Habito } from "../types";
+import {
+  adicionarDias,
+  calcularSequencia,
+  feitoNoPeriodo,
+  formatarData,
+} from "../utils";
 
 interface HabitoItemProps {
   habito: Habito;
+  hoje: string;
   onToggle: (id: number) => void;
   onRemover: (id: number) => void;
 }
 
-function HabitoItem({ habito, onToggle, onRemover }: HabitoItemProps) {
+function HabitoItem({ habito, hoje, onToggle, onRemover }: HabitoItemProps) {
+  const feito = feitoNoPeriodo(habito, hoje);
+  const sequencia = calcularSequencia(habito, hoje);
+  // Os últimos 7 dias, do mais antigo até hoje
+  const ultimosDias = Array.from({ length: 7 }, (_, i) =>
+    adicionarDias(hoje, i - 6)
+  );
+
   return (
-    <li className={habito.concluidoHoje ? "habito feito" : "habito"}>
-      <input
-        type="checkbox"
-        checked={habito.concluidoHoje}
-        onChange={() => onToggle(habito.id)}
-        aria-label={`Concluir ${habito.nome}`}
-      />
+    <li className={feito ? "habito feito" : "habito"}>
+      <button
+        className="marcar"
+        aria-pressed={feito}
+        aria-label={`Marcar ${habito.nome} como feito`}
+        onClick={() => onToggle(habito.id)}
+      >
+        {feito ? "✓" : ""}
+      </button>
 
       <div className="habito-info">
         <strong>{habito.nome}</strong>
         {habito.descricao && <span>{habito.descricao}</span>}
+        <div className="habito-meta">
+          <span className="etiqueta">
+            {habito.frequencia === "diario" ? "Diário" : "Semanal"}
+          </span>
+          {sequencia >= 2 && (
+            <span className="sequencia">{sequencia} dias seguidos</span>
+          )}
+          <span className="pontos" aria-hidden="true">
+            {ultimosDias.map((dia) => (
+              <span
+                key={dia}
+                title={formatarData(dia)}
+                className={habito.concluidoEm.includes(dia) ? "ponto cheio" : "ponto"}
+              />
+            ))}
+          </span>
+        </div>
       </div>
-
-      <span className="etiqueta">
-        {habito.frequencia === "diario" ? "Diário" : "Semanal"}
-      </span>
 
       <button
         className="remover"
